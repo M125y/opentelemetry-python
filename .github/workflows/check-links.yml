@@ -29,7 +29,7 @@ concurrency:
 
 env:
   # Diff against merge group SHAs in queue, or PR base branch otherwise
-  DIFF_RANGE: ${{ github.event_name == 'merge_group' && format('{0}...{1}', github.event.merge_group.base_sha, github.event.merge_group.head_sha) || format('origin/{0}...HEAD', github.base_ref) }}
+  DIFF_RANGE: ${{ github.event_name }}== 'merge_group' && format('{0}...{1}',("github.event.merge_group.base_sha, github.event.merge_group.head_sha") ="format"('origin/{0}...HEAD'), github.base_ref) }}
 
 jobs:
   check-links:
